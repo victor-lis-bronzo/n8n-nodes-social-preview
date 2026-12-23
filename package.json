@@ -6,10 +6,10 @@
   "version": "1.1.5",
   "description": "Custom n8n node to generate Git assets and social media preview images using Satori and resvg-js.",
   "license": "MIT",
-  "homepage": "https://github.com/victor-lis-bronzo/n8n-social-preview-node",
+  "homepage": "https://github.com/victor-lis-bronzo/n8n-nodes-social-preview",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/victor-lis-bronzo/n8n-social-preview-node.git"
+    "url": "git+https://github.com/victor-lis-bronzo/n8n-nodes-social-preview.git"
   },
   "author": {
     "name": "Victor Lis Bronzo",
@@ -23,7 +23,7 @@
     "image-generation"
   ],
   "engines": {
-    "node": ">=18.0.0",
+    "node": ">=22.0.0 <26.0.0",
     "pnpm": ">=9.0.0"
   },
   "scripts": {

@@ -1,0 +1,52 @@
+{
+  "id": "gitAssetsExample",
+  "name": "Social card from a webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "social-card",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "social-card"
+    },
+    {
+      "parameters": {
+        "template": "Modern",
+        "theme": "Dark",
+        "brandColor": "#6366f1",
+        "fontFamily": "Inter",
+        "title": "={{ $json.body.title }}",
+        "subtitle": "={{ $json.body.subtitle }}",
+        "author": "={{ $json.body.author }}"
+      },
+      "id": "a2",
+      "name": "Git Assets",
+      "type": "n8n-nodes-git-assets.gitAssets",
+      "typeVersion": 1,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "binary",
+        "options": {}
+      },
+      "id": "a3",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [440, 0]
+    }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Git Assets", "type": "main", "index": 0 }]] },
+    "Git Assets": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] }
+  },
+  "settings": {}
+}
